@@ -13,7 +13,7 @@
 2. **`brief.json` 덮어쓰기** — 아래 형식만. 다른 키 추가 금지 (`news[].cat`은 세계 뉴스에만 "세계").
    **시황 실행(평일 06:50·12:10·15:50, 주말 09:48)은 기존 brief.json의 `digest`를 한 글자도 바꾸지 말고 그대로 옮겨 적는다** (없으면 넣지 않는다).
    **digest 전용 실행(매일 05:00 전)은 반대로 `digest`만 새로 쓰고 나머지 키(written_at 포함)는 한 글자도 바꾸지 않는다.**
-3. **검증**: `python3 -c "import json;d=json.load(open('brief.json'));assert len({n['url'] for n in d['news']})==len(d['news']) and len({n['text'] for n in d['news']})==len(d['news']) and all(d[k] for k in ('us','news','kr')) and len(d['us'])==3 and len(d['kr'])==3 and 20<=len(d['news'])<=25 and all(n['text'] and n['url'].startswith('http') and n.get('src') and n.get('at') for n in d['news']) and [x['market'] for x in d['stocks']].count('us')==3 and 3<=[x['market'] for x in d['stocks']].count('kr')<=10 and ('digest' not in d or (d['digest']['written_at'] and d['digest']['period'] and d['digest']['summary'] and [s['cat'] for s in d['digest']['sections']]==['경제','세계'] and all(3<=len(s['items'])<=6 and all(i['head'] and i['body'] and i['url'].startswith('http') and i['src'] for i in s['items']) for s in d['digest']['sections'])))"` (실패하면 고친 뒤 다시 검증)
+3. **검증**: `python3 -c "import json;d=json.load(open('brief.json'));assert len({n['url'] for n in d['news']})==len(d['news']) and len({n['text'] for n in d['news']})==len(d['news']) and all(d[k] for k in ('us','news','kr')) and len(d['us'])==3 and len(d['kr'])==3 and 20<=len(d['news'])<=25 and all(n['text'] and n['url'].startswith('http') and n.get('src') and n.get('at') for n in d['news']) and [x['market'] for x in d['stocks']].count('us')==3 and 3<=[x['market'] for x in d['stocks']].count('kr')<=10 and ('digest' not in d or (d['digest']['written_at'] and d['digest']['period'] and len(d['digest']['answer'])>=2500 and '## 경제' in d['digest']['answer'] and '## 세계' in d['digest']['answer'] and d['digest']['answer'].count('](http')>=8))"` (실패하면 고친 뒤 다시 검증)
 4. **커밋·푸시**: `git add brief.json && git commit -m "brief: <written_at>" && git push origin main`
    (푸시가 거절되면 `git pull --rebase origin main` 후 다시 푸시)
 
@@ -33,11 +33,7 @@
   "digest": {                        // 주요 뉴스 정리 — '오늘의 시황' 카드 미니차트 아래 (매일 05:00 전 digest 전용 작업만 새로 씀)
     "written_at": "YYYY-MM-DD HH:MM",
     "period": "12/04(금) 장 마감 후 ~ 12/07(월) 04:50",
-    "summary": "이 기간 증시에 가장 큰 영향을 줄 흐름을 2~3문장으로.",
-    "sections": [
-      {"cat": "경제", "items": [{"head": "핵심 한 줄", "body": "무슨 일인지와 증시에 주는 의미 2~3문장.", "src": "연합뉴스", "url": "https://..."}]},
-      {"cat": "세계", "items": [{"head": "...", "body": "...", "src": "Reuters", "url": "https://..."}]}
-    ]
+    "answer": "채팅에서 답하듯 쓴 긴 글 전체 (아래 'digest 작성 규칙'의 마크다운만 사용, 줄바꿈은 \\n)"
   }
 }
 ```
@@ -68,12 +64,13 @@
 - 시점 표현 정확히: 장 전이면 '전 거래일', 장중이면 '오전장', 마감 후면 '마감'.
 
 ## digest 작성 규칙 (주요 뉴스 정리)
-- 질문 그대로: **"(기간) 동안 증시와 관련된 경제, 세계 카테고리 주요뉴스를 정리해줘."** 에 대한 답을 쓴다고 생각한다.
+- 사용자가 Claude 채팅에 **"(기간) 동안 증시와 관련된 경제, 세계 카테고리 주요뉴스를 정리해줘."** 라고 물었을 때 채팅에서 하는 **답변 그대로**를 `answer`에 쓴다. 요약본이 아니라 자세한 원문 답변이다 (보드는 이 글을 그대로 보여준다).
 - 기간: **가장 최근 국내 거래일 장 마감(15:30) 후 ~ 지금**. 월요일·토요일·일요일 실행이면 주말(과 휴장일)이 모두 들어간다. `period`에 날짜·요일로 적는다.
-- `sections`는 정확히 `경제`, `세계` 두 개, 순서도 이대로. 각 3~6개, 증시 영향이 큰 순서.
-  - 경제: 국내외 금리·물가·고용·환율·유가·원자재, 정부·중앙은행 정책, 기업 실적·대형 거래, 산업 정책 등.
-  - 세계: 해외 주요국 경제·증시, 무역·관세, 전쟁·휴전·지정학, 큰 재해 등 시장에 영향을 주는 것. 정치 일정·사회 뉴스는 넣지 않는다.
-- `head`: 핵심 한 줄(40자 안팎). `body`: 무슨 일인지 + 증시에 주는 의미 2~3문장(150자 안팎). 기사 문장을 베끼지 말고 내 말로. 확인한 숫자만.
-- `url`은 근거 기사 실제 주소(WebSearch 결과에 나온 것만), `src`는 언론사 이름. 같은 사건은 한 번만.
-- `summary`: 이 기간 전체를 2~3문장으로 (다음 장에 무엇을 볼지 포함 가능). 매수·매도 권유, 단정적 전망 금지.
-- 이모지·마크다운 금지.
+- 조사: WebSearch로 경제·세계를 나눠 충분히(10회 이상) 찾고, 중요한 기사는 WebFetch로 열어 내용을 확인한다. 기사 날짜가 기간 안인지 꼭 확인. 숫자는 확인한 것만.
+- `answer` 구성 (이 마크다운만 사용: `## 제목`, `### 소제목`, `- 목록`, `**굵게**`, `[언론사](https://주소)`. 표·이모지·코드 금지):
+  - 첫 문단: 이 기간 전체 흐름을 2~3문장으로.
+  - `## 경제` 아래 주요 뉴스 4~7개, `## 세계` 아래 4~7개. 각 뉴스는 `### 핵심 제목` + 무슨 일인지·배경·수치·시장 반응을 3~6문장(또는 목록)으로 자세히 + 끝에 근거 기사 링크 `[언론사](주소)` 1~2개.
+  - 마지막 `## 이번 주(또는 오늘) 증시 체크포인트`: 앞의 뉴스가 국내 증시·업종에 줄 수 있는 영향과 확인할 일정 3~6개 목록.
+  - 분량 2,500~7,000자. 기사 문장을 베끼지 말고 내 말로 쓴다. 링크 주소는 WebSearch·WebFetch로 실제 확인한 것만.
+- 매수·매도 권유, 목표가, 단정적 전망 금지. 정치 일정·사회 뉴스는 넣지 않는다.
+- (이 digest의 `answer`에만 위 마크다운을 허용한다. 나머지 키는 기존 규칙대로 마크다운 금지.)
