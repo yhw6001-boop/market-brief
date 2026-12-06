@@ -9,9 +9,10 @@
    - 국내: 오늘(장중이면 현재, 장 전이면 전 거래일) 코스피·코스닥, 외국인·기관 수급, 강세/약세 업종
    - 세계: 그날 비중 있게 다뤄진 해외 뉴스 중 시장에 영향을 주는 것 (관세·무역, 전쟁·휴전, 유가·원자재, 각국 금리·물가·경기, 중국·일본·유럽 증시, 큰 재해). 정치(선거·정당·외교 일정 등)와 국내·해외 사회 뉴스(사건·사고, 노동, 판결 등)는 조사·작성하지 않는다
    - 거래대금 상위 종목과 오른/내린 이유: 미국(가장 최근 정규장, 달러 거래대금 기준) 상위 3개, 국내(코스피·코스닥 합산) 거래대금 상위권 후보 6~10개
-   - **주요 뉴스 정리(`digest`)** — 예약 작업 지시에 'digest 작성'이 있을 때만 (평일 06:50·주말 09:48). 아래 'digest 작성 규칙'대로.
+   - **주요 뉴스 정리(`digest`)** — 매일 05:00 전 'digest 전용' 예약 작업만 쓴다. 아래 'digest 작성 규칙'대로.
 2. **`brief.json` 덮어쓰기** — 아래 형식만. 다른 키 추가 금지 (`news[].cat`은 세계 뉴스에만 "세계").
-   **digest를 새로 쓰지 않는 실행(평일 12:10·15:50)은 기존 brief.json의 `digest`를 한 글자도 바꾸지 말고 그대로 옮겨 적는다** (없으면 넣지 않는다).
+   **시황 실행(평일 06:50·12:10·15:50, 주말 09:48)은 기존 brief.json의 `digest`를 한 글자도 바꾸지 말고 그대로 옮겨 적는다** (없으면 넣지 않는다).
+   **digest 전용 실행(매일 05:00 전)은 반대로 `digest`만 새로 쓰고 나머지 키(written_at 포함)는 한 글자도 바꾸지 않는다.**
 3. **검증**: `python3 -c "import json;d=json.load(open('brief.json'));assert len({n['url'] for n in d['news']})==len(d['news']) and len({n['text'] for n in d['news']})==len(d['news']) and all(d[k] for k in ('us','news','kr')) and len(d['us'])==3 and len(d['kr'])==3 and 20<=len(d['news'])<=25 and all(n['text'] and n['url'].startswith('http') and n.get('src') and n.get('at') for n in d['news']) and [x['market'] for x in d['stocks']].count('us')==3 and 3<=[x['market'] for x in d['stocks']].count('kr')<=10 and ('digest' not in d or (d['digest']['written_at'] and d['digest']['period'] and d['digest']['summary'] and [s['cat'] for s in d['digest']['sections']]==['경제','세계'] and all(3<=len(s['items'])<=6 and all(i['head'] and i['body'] and i['url'].startswith('http') and i['src'] for i in s['items']) for s in d['digest']['sections'])))"` (실패하면 고친 뒤 다시 검증)
 4. **커밋·푸시**: `git add brief.json && git commit -m "brief: <written_at>" && git push origin main`
    (푸시가 거절되면 `git pull --rebase origin main` 후 다시 푸시)
@@ -29,9 +30,9 @@
     {"market": "us", "name": "엔비디아", "symbol": "NVDA", "c": -1.23, "why": "실적 기대에 AI 반도체 매수세가 몰렸어요."},
     {"market": "kr", "name": "삼성전자", "c": 1.23, "why": "외국인 순매수가 이어지며 반등했어요."}
   ],
-  "digest": {                        // 주요 뉴스 정리 — 보드 맨 위 '오늘의 시황' 카드 (평일 06:50·주말 09:48에만 새로 씀)
+  "digest": {                        // 주요 뉴스 정리 — '오늘의 시황' 카드 미니차트 아래 (매일 05:00 전 digest 전용 작업만 새로 씀)
     "written_at": "YYYY-MM-DD HH:MM",
-    "period": "12/05(금) 장 마감 후 ~ 12/07(월) 06:50",
+    "period": "12/04(금) 장 마감 후 ~ 12/07(월) 04:50",
     "summary": "이 기간 증시에 가장 큰 영향을 줄 흐름을 2~3문장으로.",
     "sections": [
       {"cat": "경제", "items": [{"head": "핵심 한 줄", "body": "무슨 일인지와 증시에 주는 의미 2~3문장.", "src": "연합뉴스", "url": "https://..."}]},
@@ -68,7 +69,7 @@
 
 ## digest 작성 규칙 (주요 뉴스 정리)
 - 질문 그대로: **"(기간) 동안 증시와 관련된 경제, 세계 카테고리 주요뉴스를 정리해줘."** 에 대한 답을 쓴다고 생각한다.
-- 기간: 평일 06:50 실행은 **전 거래일 장 마감(15:30) 후 ~ 지금** (월요일이면 주말 전체가 들어감), 주말 09:48 실행은 **금요일(마지막 거래일) 장 마감 후 ~ 지금**. `period`에 날짜·요일로 적는다.
+- 기간: **가장 최근 국내 거래일 장 마감(15:30) 후 ~ 지금**. 월요일·토요일·일요일 실행이면 주말(과 휴장일)이 모두 들어간다. `period`에 날짜·요일로 적는다.
 - `sections`는 정확히 `경제`, `세계` 두 개, 순서도 이대로. 각 3~6개, 증시 영향이 큰 순서.
   - 경제: 국내외 금리·물가·고용·환율·유가·원자재, 정부·중앙은행 정책, 기업 실적·대형 거래, 산업 정책 등.
   - 세계: 해외 주요국 경제·증시, 무역·관세, 전쟁·휴전·지정학, 큰 재해 등 시장에 영향을 주는 것. 정치 일정·사회 뉴스는 넣지 않는다.
