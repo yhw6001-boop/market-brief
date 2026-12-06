@@ -1,18 +1,62 @@
 {
-  "written_at": "2026-12-05 09:52",
+  "written_at": "2026-12-06 09:50",
   "us_date": "12/04",
   "kr_date": "12/04",
   "us": [
     "4일 마감 다우 -0.77%, S&P500 -1.47%, 나스닥 -2.37%로 내렸어요",
-    "오픈AI 매출 부진 보도에 AI 투자 우려가 커졌고 11월 고용은 6000명 줄었어요",
-    "반도체지수 6.40% 급락, 엔비디아 7.81% 하락, 10년물 금리는 내렸어요"
+    "오픈AI 매출 정체 보도와 엔비디아 악재로 AI 투자 우려가 커졌어요",
+    "반도체지수 6.40%, 엔비디아 7.81% 급락했고 11월 고용은 6000명 줄었어요"
   ],
   "news": [
+    {
+      "text": "뉴욕증시, 올해 마지막 FOMC에 촉각…내년 금리 인상 경로·AI 기업 실적 분수령",
+      "url": "https://www.betanews.net/article/view/beta202612060002",
+      "src": "베타뉴스",
+      "at": "2026-12-06 09:15"
+    },
+    {
+      "text": "[주간증시전망] 상승세 꺾인 코스피…FOMC·네 마녀의 날 분수령",
+      "url": "https://www.ebn.co.kr/news/articleView.html?idxno=1734029",
+      "src": "EBN",
+      "at": "2026-12-06 06:00"
+    },
     {
       "text": "뉴욕증시, 엔비디아 등 반도체 약세에 하락 마감…나스닥 2.4%↓",
       "url": "https://www.newspim.com/news/view/20261205000019",
       "src": "뉴스핌",
       "at": "2026-12-05 06:53"
+    },
+    {
+      "text": "5700선 넘보던 코스피, 하루 만에 5200선…美 반도체 급락에 반등 시험대 [선데이 머니 카페]",
+      "url": "https://m.sedaily.com/article/20123158",
+      "src": "서울경제",
+      "at": "2026-12-06 07:00"
+    },
+    {
+      "text": "美·캐나다 9일 금리 인상 전망…유럽·일본도 연말 긴축 대열",
+      "url": "https://www.g-enews.com/article/Economy/2026/12/2026120608094715399a1f309431_1",
+      "src": "글로벌이코노믹",
+      "at": "2026-12-06 08:12",
+      "cat": "세계"
+    },
+    {
+      "text": "美 금리 결정에 '네마녀의 날'까지..증시 반등 가를 10일[다음주 주요변수 미리보기]",
+      "url": "https://www.hankyung.com/article/202612040847i",
+      "src": "한국경제",
+      "at": "2026-12-05 11:00"
+    },
+    {
+      "text": "엔비디아, 젠슨황 논란에 분기보고서 제출 미뤘다…주가 7.8% 급락 [투자360]",
+      "url": "https://biz.heraldcorp.com/article/10959957",
+      "src": "헤럴드경제",
+      "at": "2026-12-05 09:58"
+    },
+    {
+      "text": "트럼프, 美 공장 안 지으면 '300% 관세' 경고…한국도 거론",
+      "url": "https://www.newspim.com/news/view/20261205000116",
+      "src": "뉴스핌",
+      "at": "2026-12-05 19:17",
+      "cat": "세계"
     },
     {
       "text": "美 11월 '고용 충격'…비농업 일자리 예상 밖 6000명 감소·실업률 4.0%",
@@ -21,16 +65,16 @@
       "at": "2026-12-04 22:58"
     },
     {
-      "text": "[주간증시전망] 코스피, 급등락에 5200선 회귀…美 FOMC·선물옵션 만기 분수령",
-      "url": "https://www.etoday.co.kr/news/view/2657141",
-      "src": "이투데이",
-      "at": "2026-12-05 06:00"
+      "text": "오픈AI·젠슨 황 쇼크에 AI 매도세 확산[박신영의 개장전 요것만]",
+      "url": "https://www.hankyung.com/article/202612050916i",
+      "src": "한국경제",
+      "at": "2026-12-05 01:30"
     },
     {
-      "text": "'오픈AI 매출 정체' 소식에 코스피 5% 급락…외국인 '팔자' 전환",
-      "url": "https://news.bizwatch.co.kr/article/market/2026/12/04/0027",
-      "src": "비즈워치",
-      "at": "2026-12-04"
+      "text": "\"산타랠리는 기대하기 어렵다\"…12월 코스피, FOMC·CPI 주목",
+      "url": "https://www.news1.kr/finance/general-stock/6377186",
+      "src": "뉴스1",
+      "at": "2026-12-06 06:00"
     },
     {
       "text": "美 공장 지으려다 中 허가에 막혀…SK하이닉스, 뉴욕 투자 철회 보도",
@@ -39,10 +83,30 @@
       "at": "2026-12-05 08:15"
     },
     {
-      "text": "\"오픈AI 매출 성장 두 달째 정체…4분기 내부 목표에 20% 미달\"",
-      "url": "https://www.news1.kr/world/international-economy/6376467",
-      "src": "뉴스1",
-      "at": "2026-12-04"
+      "text": "美 수출통제 전방위 압박에 中 빅테크 '국산 AI 칩' 전환 총력전",
+      "url": "https://g-enews.com/article/World/2026/12/2026120517053650930c8c1c064d_1",
+      "src": "글로벌이코노믹",
+      "at": "2026-12-06 05:45",
+      "cat": "세계"
+    },
+    {
+      "text": "미 F-16 추락, 미군 전투기 오인 사격 가능성…이란은 관여 부인",
+      "url": "https://kr.investing.com/news/economy-news/article-2200384",
+      "src": "Investing.com",
+      "at": "2026-12-05 16:27",
+      "cat": "세계"
+    },
+    {
+      "text": "외국인 돌아왔다고 안심 못 한다…코스피 반등 떠받치는 '한시적 자금'",
+      "url": "https://www.fnnews.com/news/202612060001098481",
+      "src": "파이낸셜뉴스",
+      "at": "2026-12-06 00:01"
+    },
+    {
+      "text": "Investing.com이 선정한 12월 7~11일 주목할 미국 주식",
+      "url": "https://kr.investing.com/news/stock-market-news/article-2200487",
+      "src": "Investing.com",
+      "at": "2026-12-06 00:59"
     },
     {
       "text": "[국제유가] 1.4% 하락…브렌트유, 91.63달러",
@@ -52,23 +116,28 @@
       "cat": "세계"
     },
     {
+      "text": "Cheniere Energy·Roivant Sciences, 분기 리밸런싱으로 S&P 500 편입",
+      "url": "https://kr.investing.com/news/stock-market-news/article-2200211",
+      "src": "Investing.com",
+      "at": "2026-12-05 07:49"
+    },
+    {
       "text": "메타도 제친 앤트로픽, 21일 나스닥100 편입 확정",
       "url": "https://www.hankyung.com/article/202612049396i",
       "src": "한국경제",
       "at": "2026-12-04 10:46"
     },
     {
+      "text": "다음주 공모청약·수요예측 12개사 대기",
+      "url": "https://www.ebn.co.kr/news/articleView.html?idxno=1734027",
+      "src": "EBN",
+      "at": "2026-12-05 16:22"
+    },
+    {
       "text": "“삼전 69만·하닉 370만 간다”는 증권가…오픈AI 악재 딛고 재시동 걸까",
       "url": "https://www.segye.com/newsView/20261204512903",
       "src": "세계일보",
       "at": "2026-12-05 08:49"
-    },
-    {
-      "text": "비트코인, 2년 만에 장중 5만 달러 붕괴…암호체계 공포 지속",
-      "url": "https://www.newspim.com/news/view/20261205000016",
-      "src": "뉴스핌",
-      "at": "2026-12-05 04:46",
-      "cat": "세계"
     },
     {
       "text": "유럽증시, 미 고용지표와 오픈AI의 '매출 정체' 소화하며 혼조 마감… 주간 기준 2% 상승",
@@ -78,50 +147,10 @@
       "cat": "세계"
     },
     {
-      "text": "아시아증시, 상승 출발 후 하락 전환⋯日 닛케이 2.7%↓",
-      "url": "https://www.etoday.co.kr/news/view/2657160",
-      "src": "이투데이",
-      "at": "2026-12-04 17:18",
-      "cat": "세계"
-    },
-    {
-      "text": "Cheniere Energy·Roivant Sciences, 분기 리밸런싱으로 S&P 500 편입",
-      "url": "https://kr.investing.com/news/stock-market-news/article-2200211",
-      "src": "Investing.com",
-      "at": "2026-12-05 07:49"
-    },
-    {
-      "text": "美 USTR, 한국산 기본 15%·대안 25% 관세 예고…자동차·반도체는 232조 면제",
-      "url": "https://www.g-enews.com/article/Global-Biz/2026/12/202612031130122019fbbec65dfb_1",
-      "src": "글로벌이코노믹",
-      "at": "2026-12-03 11:33",
-      "cat": "세계"
-    },
-    {
-      "text": "[환율마감] 원·달러 2년3개월만 최저 찍고 반등, 오픈AI발 주가 급락",
-      "url": "https://www.etoday.co.kr/news/view/2657122",
-      "src": "이투데이",
-      "at": "2026-12-04 16:05"
-    },
-    {
-      "text": "[중국증시 마감] 기술주 팔고 방어주로…촹예반 4.48% 급락, 백주∙은행株만 선방",
-      "url": "https://www.newspim.com/news/view/20261204000977",
+      "text": "비트코인, 2년 만에 장중 5만 달러 붕괴…암호체계 공포 지속",
+      "url": "https://www.newspim.com/news/view/20261205000016",
       "src": "뉴스핌",
-      "at": "2026-12-04 16:19",
-      "cat": "세계"
-    },
-    {
-      "text": "이란, 호르무즈 해협 선박 공격 10~11월 급증…전쟁 이후 최다",
-      "url": "https://www.newspim.com/news/view/20261204000016",
-      "src": "뉴스핌",
-      "at": "2026-12-04",
-      "cat": "세계"
-    },
-    {
-      "text": "日금리 1.5% 가나..우에다 \"12월 회의도 인상 판단\"",
-      "url": "https://www.fnnews.com/news/202611301632564532",
-      "src": "파이낸셜뉴스",
-      "at": "2026-11-30",
+      "at": "2026-12-05 04:46",
       "cat": "세계"
     },
     {
@@ -129,24 +158,6 @@
       "url": "https://www.fnnews.com/news/202612040911179770",
       "src": "파이낸셜뉴스",
       "at": "2026-12-04 09:50"
-    },
-    {
-      "text": "삼성전자, 사상 첫 2000억 달러 수출의 탑…SK하이닉스 700억 달러",
-      "url": "https://www.newspim.com/news/view/20261204000400",
-      "src": "뉴스핌",
-      "at": "2026-12-04 10:49"
-    },
-    {
-      "text": "엑스게이트·라닉스 줄줄이 상한가…양자보안주 들썩",
-      "url": "https://www.hankyung.com/article/2026120490306",
-      "src": "한국경제",
-      "at": "2026-12-04 09:18"
-    },
-    {
-      "text": "美 증시 23시간 거래 개막…글로벌 주식 거래 새 국면 [잠들지 않는 미장 온다]",
-      "url": "https://www.etoday.co.kr/news/view/2656479",
-      "src": "이투데이",
-      "at": "2026-12-03"
     }
   ],
   "kr": [
