@@ -1,16 +1,15 @@
 # market-brief — 주도주 보드용 '오늘의 시황' 데이터
 
 이 저장소의 `brief.json`은 주도주 보드 서버가 5분마다 읽어서 '오늘의 시황' 카드에 띄운다.
-카드에는 맨 위 **주요 뉴스 정리(`digest`)** 와 아래 **거래대금 상위 종목 이슈(`stocks`)** 가 나온다.
+카드에는 **주요 뉴스 정리(`digest`)** 가 나온다. (거래대금 상위 종목 이슈 `stocks` 칸은 2026-12-11부터 보드에서 숨겨서 쓰지 않는다 — `stocks`는 빈 목록 `[]`로 둔다.)
 예약 작업(평일 04:35·08:15·11:35·15:35·17:35·22:35·23:45 하루 7번, 주말 04:35·20:35 하루 2번)으로 실행되면 아래 순서를 그대로 따른다.
 
 ## 작업 순서
 1. **조사** (WebSearch·WebFetch, 한국어 기사 위주. 기사 날짜를 꼭 확인)
    - 주요 뉴스 정리: 아래 'digest 작성 규칙'대로 경제·세계 뉴스.
-   - 거래대금 상위 종목과 오른/내린 이유: 미국(가장 최근 정규장, 달러 거래대금 기준) 상위 3개, 국내(코스피·코스닥 합산) 거래대금 상위권 후보 6~10개. 국내는 장 전(09:00 전)이면 전 거래일, 장중이면 지금까지의 장중, 장 마감 후면 오늘 마감 기준. 미국은 가장 최근 끝난 정규장 기준. 기준 장이 직전 실행과 같으면(장 마감 후·주말·휴장일 등) 기존 `stocks`를 그대로 써도 된다.
    - 정치(선거·정당·외교 일정 등)와 사회 뉴스(사건·사고, 노동, 판결 등)는 조사·작성하지 않는다.
-2. **`brief.json` 전체 덮어쓰기** — 아래 형식의 키만. 다른 키(`us`, `kr`, `news` 등 예전 키 포함) 넣지 않는다.
-3. **검증**: `python3 -c "import json;d=json.load(open('brief.json'));assert set(d)=={'written_at','us_date','kr_date','stocks','digest'} and [x['market'] for x in d['stocks']].count('us')==3 and 3<=[x['market'] for x in d['stocks']].count('kr')<=10 and all(x['name'] and x['why'] for x in d['stocks']) and all(x.get('symbol') for x in d['stocks'] if x['market']=='us') and d['digest']['written_at'] and d['digest']['period'] and len(d['digest']['answer'])>=2500 and '## 경제' in d['digest']['answer'] and '## 세계' in d['digest']['answer'] and d['digest']['answer'].count('](http')>=8"` (실패하면 고친 뒤 다시 검증)
+2. **`brief.json` 전체 덮어쓰기** — 아래 형식의 키만 (`us_date`·`kr_date`는 기존 값을 그대로 둬도 된다). 다른 키(`us`, `kr`, `news` 등 예전 키 포함) 넣지 않는다.
+3. **검증**: `python3 -c "import json;d=json.load(open('brief.json'));assert set(d)=={'written_at','us_date','kr_date','stocks','digest'} and d['stocks']==[] and d['digest']['written_at'] and d['digest']['period'] and len(d['digest']['answer'])>=2500 and '## 경제' in d['digest']['answer'] and '## 세계' in d['digest']['answer'] and d['digest']['answer'].count('](http')>=8"` (실패하면 고친 뒤 다시 검증)
 4. **커밋·푸시**: `git add brief.json && git commit -m "brief: <written_at>" && git push origin main`
    (푸시가 거절되면 `git pull --rebase origin main` 후, 충돌 나면 내 brief.json으로 덮어쓰고 다시 푸시)
 
@@ -20,10 +19,7 @@
   "written_at": "YYYY-MM-DD HH:MM",   // 한국시간 작성 시각
   "us_date": "MM/DD",                 // 미국 종목 기준 장 날짜(현지)
   "kr_date": "MM/DD",                 // 국내 종목 기준 장 날짜
-  "stocks": [                        // 미국 거래대금 상위 정확히 3개 + 국내 후보 6~10개
-    {"market": "us", "name": "엔비디아", "symbol": "NVDA", "c": -1.23, "why": "실적 기대에 AI 반도체 매수세가 몰렸어요."},
-    {"market": "kr", "name": "삼성전자", "c": 1.23, "why": "외국인 순매수가 이어지며 반등했어요."}
-  ],
+  "stocks": [],                      // 쓰지 않음 (2026-12-11~) — 항상 빈 목록 그대로
   "digest": {                        // 주요 뉴스 정리 — '오늘의 시황' 카드 맨 위
     "written_at": "YYYY-MM-DD HH:MM", // written_at과 같게
     "period": "12/04(금) 장 마감 후 ~ 12/07(월) 04:50",
@@ -32,7 +28,7 @@
 }
 ```
 
-## stocks 작성 규칙
+## stocks 작성 규칙 (지금은 쓰지 않음 — 다시 켤 때만 참고)
 - `why`는 존댓말 한 문장(~했어요, ~됐어요, ~이에요)으로 쓰고 마지막은 '요.'로 끝낸다. 형용사로 끝나 '~요'가 어색하면 '~니다.'(예: 기대감이 큽니다.)도 된다. '~했다.', '~크다.' 같은 반말 금지. 존댓말로 바꾸기 어려운 꼴이어도 이유 내용을 빼거나 줄이지 않는다. 70자 안팎, 이모지·마크다운 금지.
 - 숫자는 기사에서 확인한 것만. `c`(등락률 %)는 기사에서 확인한 경우만 넣고, 모르면 키를 뺀다. 국내는 보드가 실시간 값으로 덮어쓴다.
 - 국내 종목(`market: kr`)의 `name`은 한국거래소 정식 종목명 그대로 (예: 삼성전자, SK하이닉스). 보드가 이 이름으로 차트를 연다.
