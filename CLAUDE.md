@@ -9,7 +9,7 @@
    - 시황 정리: 아래 'digest 작성 규칙'대로 (지수를 움직인 요인·종목 재료 + 그 밖의 경제·세계 뉴스).
    - 정치(선거·정당·외교 일정 등)와 사회 뉴스(사건·사고, 노동, 판결 등)는 조사·작성하지 않는다.
 2. **`brief.json` 전체 덮어쓰기** — 아래 형식의 키만 (`us_date`·`kr_date`는 기존 값을 그대로 둬도 된다). 다른 키(`us`, `kr`, `news` 등 예전 키 포함) 넣지 않는다.
-3. **검증**: `python3 -c "import json;d=json.load(open('brief.json'));assert set(d)=={'written_at','us_date','kr_date','stocks','digest'} and d['stocks']==[] and d['digest']['written_at'] and d['digest']['period'] and 2500<=len(d['digest']['answer'])<=5500 and '- **지표**' in d['digest']['answer'] and all(h in d['digest']['answer'] for h in ('## 한눈에','## 직전 글(','## 왜 움직였나 · 미국 증시','## 왜 움직였나 · 국내 증시','## 그 밖의 주요 뉴스 · 경제','## 그 밖의 주요 뉴스 · 세계','## 체크포인트')) and d['digest']['answer'].count('](http')>=8"` (실패하면 고친 뒤 다시 검증)
+3. **검증**: `python3 -c "import json;d=json.load(open('brief.json'));assert set(d)=={'written_at','us_date','kr_date','stocks','digest'} and d['stocks']==[] and d['digest']['written_at'] and d['digest']['period'] and 2500<=len(d['digest']['answer'])<=7500 and '- **지표**' in d['digest']['answer'] and all(h in d['digest']['answer'] for h in ('## 한눈에','## 직전 글(','## 왜 움직였나 · 미국 증시','## 왜 움직였나 · 국내 증시','## 그 밖의 주요 뉴스 · 경제','## 그 밖의 주요 뉴스 · 세계','## 체크포인트')) and d['digest']['answer'].count('](http')>=8"` (실패하면 고친 뒤 다시 검증)
 4. **커밋·푸시**: `git add brief.json && git commit -m "brief: <written_at>" && git push origin main`
    (푸시가 거절되면 `git pull --rebase origin main` 후, 충돌 나면 내 brief.json으로 덮어쓰고 다시 푸시)
 
@@ -66,6 +66,8 @@
   5. `## 그 밖의 주요 뉴스 · 경제` — 3~5개. 각 `### 핵심 제목` + **2~3문장**(무슨 일·수치·증시와의 관계) + 근거 링크 1개.
   6. `## 그 밖의 주요 뉴스 · 세계` — 3~5개, 같은 방식. 시장에 영향을 주는 것(관세·무역, 전쟁·휴전, 유가·원자재, 각국 금리·물가·경기, 중국·일본·유럽 증시, 큰 재해)만.
   7. `## 체크포인트` — 앞의 내용이 국내 증시·업종에 줄 수 있는 영향과 확인할 일정 3~6개 목록.
-  - 분량 2,500~5,000자 (휴대폰에서 끝까지 읽히게: '그 밖의 주요 뉴스'를 짧게 쓰고, 길어지면 그쪽부터 줄인다. 그다음 '왜 움직였나'의 보조 요인을 줄인다). 기사 문장을 베끼지 말고 내 말로 쓴다. 링크 주소는 WebSearch·WebFetch로 실제 확인한 것만.
+  - 분량 2,500~7,000자.
+  - **줄이지 않는 칸**: '왜 움직였나 · 미국 증시'·'왜 움직였나 · 국내 증시'(각각 요인 2~3개, 종목·재료까지 시장마다 대략 1,000~1,500자)와 '그 밖의 주요 뉴스 · 경제/세계'(각 3~5개, 뉴스당 2~3문장). 이 칸들은 분량을 맞추려고 줄이지 않는다.
+  - 7,000자를 넘으면 이 순서로만 줄인다: ① '지금 진행 중'(장중 흐름만 2~4줄로) → ② '체크포인트'(3~4개로) → ③ '직전 글 이후 새로 나온 것'(1~2줄로). 기사 문장을 베끼지 말고 내 말로 쓴다. 링크 주소는 WebSearch·WebFetch로 실제 확인한 것만.
 - 매수·매도 권유, 목표가, 단정적 전망 금지. 정치 일정·사회 뉴스는 넣지 않는다.
 - (이 `answer`에만 위 마크다운을 허용한다. `stocks`는 마크다운 금지.)
