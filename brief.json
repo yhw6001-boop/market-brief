@@ -3,6 +3,71 @@
   "us_date": "12/24",
   "kr_date": "12/28",
   "stocks": [],
+  "themes": [
+    {
+      "m": "kr",
+      "day": "2026-12-28",
+      "s": "post",
+      "theme": "윤활유",
+      "why": "장 마감 뒤 트럼프가 쿠바 공습을 발표했고, 애프터장에서 흥구석유가 급등했어요.",
+      "src": "CBC뉴스",
+      "url": "https://www.cbci.co.kr/news/articleView.html?idxno=639591"
+    },
+    {
+      "m": "kr",
+      "day": "2026-12-28",
+      "s": "post",
+      "theme": "주유소",
+      "why": "장 마감 뒤 트럼프가 쿠바 공습을 발표했고, 애프터장에서 흥구석유가 급등했어요.",
+      "src": "CBC뉴스",
+      "url": "https://www.cbci.co.kr/news/articleView.html?idxno=639591"
+    },
+    {
+      "m": "kr",
+      "day": "2026-12-28",
+      "s": "reg",
+      "theme": "보안주(정보)",
+      "why": "AI를 악용한 해킹 피해가 늘어 보안 수요가 커질 거라는 기대에 안랩이 급등했어요.",
+      "src": "한국경제",
+      "url": "https://www.hankyung.com/article/2026122865061"
+    },
+    {
+      "m": "kr",
+      "day": "2026-12-28",
+      "s": "reg",
+      "theme": "클라우드 컴퓨팅",
+      "why": "AI를 악용한 해킹 피해가 늘어 보안 수요가 커질 거라는 기대에 안랩이 급등했어요.",
+      "src": "한국경제",
+      "url": "https://www.hankyung.com/article/2026122865061"
+    },
+    {
+      "m": "kr",
+      "day": "2026-12-28",
+      "s": "reg",
+      "theme": "마이크로바이옴",
+      "why": "미국 암 조기진단 시장이 커질 거라는 기대에 소마젠·마크로젠이 급등했어요.",
+      "src": "글로벌이코노믹",
+      "url": "https://www.g-enews.com/article/Economy/2026/12/2026122809590647844093b5d4e_1"
+    },
+    {
+      "m": "kr",
+      "day": "2026-12-28",
+      "s": "reg",
+      "theme": "줄기세포",
+      "why": "모더나·머크 암백신이 미국 FDA 우선심사 대상이 되면서 마크로젠이 급등했어요.",
+      "src": "아주경제",
+      "url": "https://www.ajunews.com/view/20261228144316045"
+    },
+    {
+      "m": "kr",
+      "day": "2026-12-28",
+      "s": "pre",
+      "theme": "희귀금속(희토류 등)",
+      "why": "중국이 희토류 수출을 막아 보복할 수 있다는 걱정에 관련주가 올랐어요.",
+      "src": "한국경제",
+      "url": "https://www.hankyung.com/article/2026122853106"
+    }
+  ],
   "digest": {
     "written_at": "2026-12-28 19:52",
     "period": "12/28(월) 05:00 ~ 19:52",
