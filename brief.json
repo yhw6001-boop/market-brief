@@ -3,7 +3,17 @@
   "us_date": "12/29",
   "kr_date": "12/29",
   "stocks": [],
-  "themes": [],
+  "themes": [
+    {
+      "m": "kr",
+      "day": "2026-12-30",
+      "s": "reg",
+      "theme": "보안주(정보)",
+      "why": "AI를 이용한 해킹이 늘어 기업 보안 투자가 커질 거라는 기대에 지니언스 등이 올랐어요.",
+      "src": "핀포인트뉴스",
+      "url": "https://www.pinpointnews.co.kr/news/articleView.html?idxno=519078"
+    }
+  ],
   "digest": {
     "written_at": "2026-12-30 08:52",
     "period": "12/29(화) 장 마감 후 ~ 12/30(수) 08:52",
