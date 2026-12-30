@@ -3,7 +3,26 @@
   "us_date": "12/29",
   "kr_date": "12/30",
   "stocks": [],
-  "themes": [],
+  "themes": [
+    {
+      "m": "kr",
+      "day": "2026-12-30",
+      "s": "post",
+      "theme": "보안주(정보)",
+      "why": "구글 AI 코드 해킹 소식에 정규장에서 급등한 뒤, 애프터장에서도 더 올랐어요.",
+      "src": "이투데이",
+      "url": "https://www.etoday.co.kr/news/view/2666831"
+    },
+    {
+      "m": "kr",
+      "day": "2026-12-30",
+      "s": "post",
+      "theme": "삼성페이",
+      "why": "삼성페이 소식보다는 구글 해킹 뒤 오른 보안주 드림시큐리티 등이 더 오른 영향이에요.",
+      "src": "이투데이",
+      "url": "https://www.etoday.co.kr/news/view/2666831"
+    }
+  ],
   "digest": {
     "written_at": "2026-12-30 15:46",
     "period": "12/30(수) 05:00 ~ 15:46",
